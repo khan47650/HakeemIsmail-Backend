@@ -12,6 +12,7 @@ const reviewRoutes = require("./routes/reviewRoutes");
 const blogRoutes = require("./routes/blogRoutes.js");
 const categoryRoutes = require("./routes/categoryRoutes.js");
 const sliderImageRoutes = require("./routes/sliderImageRoutes");
+const luckyDrawRoutes = require("./routes/luckyDrawRoutes.js");
 
 const app = express();
 
@@ -44,6 +45,7 @@ app.use("/api/reviews", reviewRoutes);
 app.use("/api/blogs", blogRoutes);
 app.use('/api/categories', categoryRoutes);
 app.use("/api/slider-images", sliderImageRoutes);
+app.use("/api/lucky-draw", luckyDrawRoutes);
 
 
 const PORT = process.env.PORT || 5000;
