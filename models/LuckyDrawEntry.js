@@ -12,6 +12,11 @@ const luckyDrawEntrySchema = new mongoose.Schema(
       required: [true, "Address is required"],
       trim: true,
     },
+    productName: {
+      type: String,
+      required: [true, "Product name is required"],
+      trim: true,
+    },
     whatsapp: {
       type: String,
       required: [true, "WhatsApp number is required"],

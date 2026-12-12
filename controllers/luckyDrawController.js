@@ -80,17 +80,18 @@ exports.updateLuckyDrawSettings = async (req, res) => {
 // ==========================================
 exports.submitLuckyDrawEntry = async (req, res) => {
     try {
-        const { name, address, whatsapp, email } = req.body;
+        const { name, address,productName, whatsapp, email } = req.body;
 
         // 1. Check all fields are filled
         if (
             !name?.trim() ||
             !address?.trim() ||
+            !productName?.trim() ||
             !whatsapp?.trim() ||
             !email?.trim()
         ) {
             return res.status(400).json({
-                message: "Tamam fields (Name, Address, WhatsApp Number, Email) fill karna zaroori hai.",
+                message: "All fields (Name, Address,Product Name, WhatsApp Number, Email) are required.",
             });
         }
 
@@ -129,6 +130,7 @@ exports.submitLuckyDrawEntry = async (req, res) => {
         const newEntry = await LuckyDrawEntry.create({
             name: name.trim(),
             address: address.trim(),
+            productName: productName.trim(),
             whatsapp: whatsapp.trim(),
             normalizedWhatsapp: normalizedPhone,
             email: cleanEmail,
